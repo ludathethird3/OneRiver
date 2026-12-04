@@ -8,7 +8,6 @@ An interactive documentary exploring the Nile River through personal memories, p
 
 - **Creator:** Walid Idris (Luda).
 - **Course:** Interactive Documentary, Digital Futures graduate programme, OCAD University, Fall 2026.
-- **Professor:** Cindy.
 - **Personal audio:** A recording of the creator’s father recalling the Nile.
 - **Development:** AI-assisted code and research, with ChatGPT. Stylized scene imagery includes AI-generated illustrations.
 - **Research:** Sources are linked within the interactive cards, including FAO reports, fisheries research, USGS species information and Sudanow. Historical estimates are dated in the experience.
