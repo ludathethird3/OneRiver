@@ -183,33 +183,58 @@ tw-story:has(.fish-scene) tw-sidebar {
 .fish-card a:hover,
 .fish-card a:focus-visible {
   color: #ffffff;
+}
+:fullscreen #alnel-film {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  background: black;
+  z-index: 1000;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">document.addEventListener("click", function (event) {
   const button = event.target.closest("#begin-alnel");
   if (!button) return;
 
   const film = document.getElementById("alnel-film");
   const next = document.querySelector("#alnel-continue tw-link");
+  if (!film || !next) return;
 
-  film.style.display = "block";
-  button.hidden = true;
+  function showKhartoum() {
+    if (next.isConnected) next.click();
+  }
 
-  film.onended = async function () {
-    if (document.fullscreenElement === film) {
-      try { await document.exitFullscreen(); } catch {}
-    }
-    if (next && next.isConnected) next.click();
-  };
-
-  film.play().catch(function () {
-    button.hidden = false;
-    button.textContent = "Play opening film";
-  });
-
-  if (film.requestFullscreen) {
-    film.requestFullscreen().catch(function () {
-      // The film can still play inside the passage.
+  // Keep the whole game fullscreen as Twine changes passages.
+  const page = document.documentElement;
+  if (!document.fullscreenElement && page.requestFullscreen) {
+    page.requestFullscreen().catch(function () {
+      // Playback can continue in the browser window.
     });
   }
+
+  button.hidden = true;
+  Object.assign(film.style, {
+    display: "block",
+    position: "fixed",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    maxWidth: "none",
+    maxHeight: "none",
+    objectFit: "contain",
+    background: "black",
+    zIndex: "1000"
+  });
+
+  film.onended = showKhartoum;
+
+  film.play().catch(function () {
+    film.style.display = "none";
+    button.textContent = "Play opening film";
+    button.hidden = false;
+  });
 });</script><tw-passagedata pid="1" name="Khartoum" tags="" position="800,350" size="100,100">KHARTOUM. WHERE THE RIVERS MEET
 
 
