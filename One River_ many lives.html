@@ -194,6 +194,61 @@ tw-story:has(.fish-scene) tw-sidebar {
   object-fit: contain;
   background: black;
   z-index: 1000;
+}
+/* Khartoum: full-screen NASA photograph with text over the right side. */
+tw-story:has(img[src="images/NASAsudan.jpg"]) {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: clamp(1.5rem, 5vw, 5rem);
+  color: white;
+  background-color: #172022;
+  background-image:
+    linear-gradient(to right, transparent 20%, rgba(0, 0, 0, .78) 60%),
+    url("images/NASAsudan.jpg");
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+}
+
+/* The full-screen background takes the place of the small inline image. */
+tw-passage:has(img[src="images/NASAsudan.jpg"]) img[src="images/NASAsudan.jpg"] {
+  display: none !important;
+}
+
+tw-passage:has(img[src="images/NASAsudan.jpg"]) {
+  box-sizing: border-box;
+  width: min(42%, 36rem);
+  max-width: none;
+  margin: 0 0 0 auto;
+  line-height: 1.45;
+}
+
+tw-passage:has(img[src="images/NASAsudan.jpg"]) :is(tw-link, a) {
+  color: #ffe3a3;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+/* On phones, leave room to see the river above the text. */
+@media (max-width: 700px) {
+  tw-story:has(img[src="images/NASAsudan.jpg"]) {
+    justify-content: flex-end;
+    padding: 32vh 1.25rem 2rem;
+    background-image:
+      linear-gradient(to bottom, transparent, rgba(0, 0, 0, .85) 40%),
+      url("images/NASAsudan.jpg");
+  }
+
+  tw-passage:has(img[src="images/NASAsudan.jpg"]) {
+    width: 100%;
+  }
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">document.addEventListener("click", function (event) {
   const button = event.target.closest("#begin-alnel");
   if (!button) return;
@@ -393,7 +448,7 @@ Charles W. Thayer described this crossing as “the ferry across the Nile to Jub
 &lt;small&gt;Photograph by Charles W. Thayer · Harry S. Truman Library &amp;amp; Museum · &lt;a href=&quot;https://www.trumanlibrary.gov/photograph-records/2008-1217-05&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;View the archive record ↗&lt;/a&gt; · Public domain&lt;/small&gt;
 
 [[Continue along the Nile-&gt;River journey]]</tw-passagedata><tw-passagedata pid="13" name="Jabal Aulia" tags="" position="800,600" size="100,100">&lt;h2&gt;Jabal Aulia · جبل أولياء&lt;/h2&gt;
-&lt;img src=&quot;images/jabal-aulia.webp&quot; alt=&quot;A man looks out over the White Nile at Jabal Aulia. A road crosses the dam, and small boats sit on the water.&quot; style=&quot;display:block; width:100%; max-height:60vh; object-fit:contain;&quot;&gt;
+&lt;img src=&quot;images/jabal-aulia.webp.png&quot; alt=&quot;A man looks out over the White Nile at Jabal Aulia. A road crosses the dam, and small boats sit on the water.&quot; style=&quot;display:block; width:100%; max-height:60vh; object-fit:contain;&quot;&gt;
 
 From here, the Jabal Aulia Dam stretches across the White Nile. Boats move across the reservoir, and people gather in the shade along its banks.
 
