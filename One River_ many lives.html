@@ -249,6 +249,82 @@ tw-passage:has(img[src="images/NASAsudan.jpg"]) :is(tw-link, a) {
   tw-passage:has(img[src="images/NASAsudan.jpg"]) {
     width: 100%;
   }
+}
+/* Alnel opening screen */
+tw-story:has(#begin-alnel) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: clamp(1.5rem, 7vw, 7rem);
+  display: flex;
+  align-items: center;
+  color: #fff4df;
+  background-color: #302a21;
+  background-image:
+    linear-gradient(90deg, rgba(22, 18, 13, .84), rgba(22, 18, 13, .43) 48%, transparent 80%),
+    url("images/jabal-aulia.webp.png");
+  background-size: cover;
+  background-position: center;
+}
+
+tw-passage:has(#begin-alnel) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  text-align: left;
+}
+
+/* Set the spacing here so blank lines in Twine don't spread the controls out. */
+tw-passage:has(#begin-alnel) > br,
+tw-passage:has(#begin-alnel) > tw-sidebar {
+  display: none;
+}
+
+tw-passage:has(#begin-alnel) h1 {
+  margin: 0 0 1.75rem;
+  color: #fff4df;
+  font-family: Georgia, serif;
+  font-size: clamp(4.5rem, 10vw, 10rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+#begin-alnel {
+  padding: .8rem 1.5rem;
+  border: 1px solid #f4dfb5;
+  border-radius: 3px;
+  background: #f4dfb5;
+  color: #282119;
+  font: 600 1.1rem/1.25 Georgia, serif;
+  cursor: pointer;
+}
+
+#begin-alnel:hover {
+  background: #fff4df;
+}
+
+#alnel-continue {
+  display: block;
+  margin-top: .9rem;
+}
+
+#alnel-continue tw-link {
+  display: inline-block;
+  padding: .35rem 0;
+  color: #fff4df;
+  font: 400 1rem/1.4 Georgia, serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+#begin-alnel:focus-visible,
+#alnel-continue tw-link:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
 }</style><script role="script" id="twine-user-script" type="text/twine-javascript">document.addEventListener("click", function (event) {
   const button = event.target.closest("#begin-alnel");
   if (!button) return;

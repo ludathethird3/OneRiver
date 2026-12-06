@@ -1,4 +1,4 @@
-# One River, Many Lives
+# Alnel (OneRiver)
 
 ## [▶ Play the interactive documentary](https://ludathethird3.github.io/OneRiver/One%20River_%20many%20lives.html)
 
