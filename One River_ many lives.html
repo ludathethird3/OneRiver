@@ -183,13 +183,35 @@ tw-story:has(.fish-scene) tw-sidebar {
 .fish-card a:hover,
 .fish-card a:focus-visible {
   color: #ffffff;
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="Khartoum" tags="" position="800,350" size="100,100">KHARTOUM — WHERE THE RIVERS MEET
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">document.addEventListener("click", function (event) {
+  const button = event.target.closest("#begin-alnel");
+  if (!button) return;
 
-&lt;video controls autoplay playsinline preload=&quot;metadata&quot;
-       style=&quot;width:100%; height:auto;&quot;&gt;
-  &lt;source src=&quot;khartoum-subtitled.mp4&quot; type=&quot;video/mp4&quot;&gt;
-  Your browser does not support video playback.
-&lt;/video&gt;
+  const film = document.getElementById("alnel-film");
+  const next = document.querySelector("#alnel-continue tw-link");
+
+  film.style.display = "block";
+  button.hidden = true;
+
+  film.onended = async function () {
+    if (document.fullscreenElement === film) {
+      try { await document.exitFullscreen(); } catch {}
+    }
+    if (next && next.isConnected) next.click();
+  };
+
+  film.play().catch(function () {
+    button.hidden = false;
+    button.textContent = "Play opening film";
+  });
+
+  if (film.requestFullscreen) {
+    film.requestFullscreen().catch(function () {
+      // The film can still play inside the passage.
+    });
+  }
+});</script><tw-passagedata pid="1" name="Khartoum" tags="" position="800,350" size="100,100">KHARTOUM — WHERE THE RIVERS MEET
+
 
 This story begins at the meeting of two rivers.
 
@@ -227,7 +249,21 @@ Uploaded by Ahmed Atef on YouTube.
 [[Explore the river across countries-&gt;River journey]]</tw-passagedata><tw-passagedata pid="7" name="River journey" tags="" position="800,850" size="100,100">[[Sudan]]
 [[Egypt]]</tw-passagedata><tw-passagedata pid="8" name="Egypt" tags="" position="800,975" size="100,100"></tw-passagedata><tw-passagedata pid="9" name="By the river" tags="" position="925,725" size="100,100">A moment beside the Nile.
 
-Photo or video to be added.
+&lt;h2&gt;A moment on Tuti Island&lt;/h2&gt;
+
+&lt;img src=&quot;images/tuti-island.jpg&quot; alt=&quot;The Blue Nile beach on Tuti Island in Khartoum, Sudan.&quot; style=&quot;display:block; width:100%; max-height:65vh; object-fit:contain;&quot;&gt;
+
+Tuti Island, Khartoum · April 2013
+
+When David Stanley photographed this stretch of the Blue Nile, he described the beach as a popular place to spend the weekend.
+
+&lt;details&gt;
+&lt;summary&gt;About the photograph&lt;/summary&gt;
+&lt;p&gt;&lt;cite&gt;Blue Nile Beach&lt;/cite&gt;, photographed by David Stanley on April 6, 2013. &lt;a href=&quot;https://commons.wikimedia.org/wiki/File:The_Nile_Khartoum_Bahri.jpg&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;View the original photograph&lt;/a&gt; · &lt;a href=&quot;https://creativecommons.org/licenses/by/2.0/&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;CC BY 2.0&lt;/a&gt;&lt;/p&gt;
+&lt;/details&gt;
+
+[[Return to Nile Street-&gt;Nile Street]]
+
 
 [[Return to Nile Street-&gt;Nile Street]]</tw-passagedata><tw-passagedata pid="10" name="Above the White Nile, Jabal Aulia. (Sudan)" tags="" position="525,725" size="100,100">&lt;div class=&quot;fish-scene&quot;&gt;
 &lt;div class=&quot;fish-world&quot;&gt;
@@ -306,7 +342,13 @@ Photo or video to be added.
 [[Above the water-&gt;Above the White Nile, Jabal Aulia. (Sudan)]]
 [[Return to Khartoum-&gt;Khartoum]]
 &lt;/nav&gt;
-&lt;/div&gt;</tw-passagedata></tw-storydata>
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="12" name="Untitled Passage" tags="" position="1075,500" size="100,100">&lt;h1&gt;Alnel&lt;/h1&gt;
+
+&lt;button type=&quot;button&quot; id=&quot;begin-alnel&quot;&gt;Begin the journey&lt;/button&gt;
+
+&lt;video id=&quot;alnel-film&quot; src=&quot;khartoum-subtitled.mp4&quot; controls playsinline preload=&quot;metadata&quot; style=&quot;display:none; width:100%; height:auto;&quot;&gt;&lt;/video&gt;
+
+&lt;span id=&quot;alnel-continue&quot;&gt;[[Skip opening film-&gt;Khartoum]]&lt;/span&gt;</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
